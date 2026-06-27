@@ -1,0 +1,6 @@
+[Unit]
+Description=Auto switch Hyprland display outputs
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/dynamic-monitor.sh

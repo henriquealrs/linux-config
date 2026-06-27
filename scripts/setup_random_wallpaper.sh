@@ -13,7 +13,7 @@ if ! command -v swww &> /dev/null; then
     if command -v yay &> /dev/null; then
         yay -S --noconfirm --needed swww
     elif command -v paru &> /dev/null; then
-        paru -S --noconfirm --neededswww
+        paru -S --noconfirm --needed swww
     else
         echo "❌ AUR helper (yay or paru) not found. Install swww manually."
         exit 1
@@ -41,7 +41,7 @@ if ! pgrep -x swww-daemon > /dev/null; then
     sleep 1
 fi
 
-random_wallpaper=$(find "$WALLPAPER_DIR" -type f \( -iname '*.jpg' -o -iname '*.png' \) | shuf -n 1)
+random_wallpaper=$(find "$WALLPAPER_DIR" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | shuf -n 1)
 
 if [[ -n "$random_wallpaper" ]]; then
     swww img "$random_wallpaper" --transition-type any --transition-duration 2
@@ -66,7 +66,7 @@ EOF
 
 cat > "$TIMER_FILE" <<EOF
 [Unit]
-Description=Change wallpaper every 30 minutes
+Description=Change wallpaper every 10 minutes
 
 [Timer]
 OnBootSec=2min
@@ -82,10 +82,16 @@ systemctl --user daemon-reexec
 systemctl --user enable --now hypr_wallpaper.timer
 
 # Update Hyprland config
-HYPR_CONFIG="$HOME/.config/hypr/hyprland.conf"
-if ! grep -q "$RANDOM_SCRIPT" "$HYPR_CONFIG"; then
-    echo "exec-once = $RANDOM_SCRIPT" >> "$HYPR_CONFIG"
+HYPR_CONFIG="$HOME/.config/hypr/hyprland.lua"
+touch "$HYPR_CONFIG"
+if ! grep -Fq "$RANDOM_SCRIPT" "$HYPR_CONFIG"; then
+    cat >> "$HYPR_CONFIG" <<EOF
+
+hl.on("hyprland.start", function()
+  hl.exec_cmd("$RANDOM_SCRIPT")
+end)
+EOF
 fi
 
 echo "✅ Done. Place some wallpapers in: $WALLPAPER_DIR"
-echo "🖼 Wallpaper will change every 30 minutes."
+echo "🖼 Wallpaper will change every 10 minutes."

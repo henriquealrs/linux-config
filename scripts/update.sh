@@ -100,6 +100,10 @@ refresh_hyprland_monitors() {
   "$HOME/.config/hypr/dynamic-monitor.sh" || log "Live Hyprland monitor refresh failed"
 }
 
+configure_dark_mode() {
+  bash "$ROOT_DIR/setup_arch_dark_mode.sh"
+}
+
 require_tool rsync
 require_tool install
 require_tool git
@@ -116,6 +120,8 @@ sync_tree "wallpapers"
 copy_file "toggle_nightlight.sh" 755
 copy_file ".zshrc" 644
 copy_file ".zshenv" 644
+copy_file ".config/systemd/user/hypr-auto-display.service" 644
+copy_file ".config/systemd/user/hypr-auto-display.timer" 644
 copy_script "lock_screen.sh" ".local/bin/lock_screen.sh"
 
 ensure_script_mode ".config/hypr/dynamic-monitor.sh"
@@ -124,6 +130,11 @@ ensure_script_mode ".config/hypr/wallpaper.sh"
 
 setup_oh_my_zsh
 setup_tmux
+configure_dark_mode
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user daemon-reload || log "Failed to reload user systemd units"
+  systemctl --user enable --now hypr-auto-display.timer || log "Failed to enable hypr-auto-display.timer"
+fi
 refresh_hyprland_monitors
 
 log "All tracked Arch/Hyprland configs applied."
