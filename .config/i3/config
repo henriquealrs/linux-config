@@ -25,6 +25,7 @@ exec --no-startup-id /usr/libexec/xdg-desktop-portal-gnome &
 exec --no-startup-id setxkbmap -layout br
 exec --no-startup-id dunst
 exec --no-startup-id picom --config ~/.config/picom/picom.conf
+exec --no-startup-id systemctl --user import-environment DISPLAY XAUTHORITY
 exec --no-startup-id ~/.config/i3/dynamic-monitor.sh
 exec_always --no-startup-id ~/.config/polybar/launch.sh
 exec_always --no-startup-id ~/.config/i3/random_wallpaper.sh

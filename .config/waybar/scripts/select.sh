@@ -1,4 +1,5 @@
 #!/bin/bash
+cd "$HOME/.config/waybar" || exit 1
 WAYBAR_DIR="$HOME/.config/waybar"
 STYLECSS="$WAYBAR_DIR/style.css"
 CONFIG="$WAYBAR_DIR/config"
