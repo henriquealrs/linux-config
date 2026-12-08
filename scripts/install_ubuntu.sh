@@ -28,7 +28,7 @@ sudo apt install -y \
   playerctl \
   brightnessctl \
   pulseaudio-utils \
-  alacritty \
+  ghostty \
   rustup \
   tmux \
   zsh \
@@ -47,6 +47,7 @@ install_codex_cli
 rsync -a --delete "$ROOT_DIR/../.config/i3/" "$HOME/.config/i3/"
 rsync -a --delete "$ROOT_DIR/../.config/dunst/" "$HOME/.config/dunst/"
 rsync -a --delete "$ROOT_DIR/../.config/polybar/" "$HOME/.config/polybar/"
+rsync -a --delete "$ROOT_DIR/../.config/ghostty/" "$HOME/.config/ghostty/"
 rsync -a --delete "$ROOT_DIR/../.config/tmux/" "$HOME/.config/tmux/"
 
 mkdir -p "$HOME/.config/i3/wallpapers"

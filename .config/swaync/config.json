@@ -71,7 +71,7 @@
 
                 {
                     "label": "",
-                    "command": "kitty nmtui"
+                    "command": "ghostty -e nmtui"
                 },
                 {
                     "label": "",
@@ -90,16 +90,16 @@
 
                 {
                     "label": "󰈙",
-                    "command": "kitty bash -i -c 'Docs'"
+                    "command": "ghostty -e bash -i -c 'Docs'"
                 },
                 {
                     "label": "",
-                    "command": "kitty bash -i -c 'Settings'"
+                    "command": "ghostty -e bash -i -c 'Settings'"
                     
                 },
                 {
                     "label": "",
-                    "command": "kitty bash -i -c 'tasks'"
+                    "command": "ghostty -e bash -i -c 'tasks'"
 
                 },
                 {

@@ -1,6 +1,6 @@
 -- Arch/Hyprland configuration for Hyprland 0.55+.
 
-local terminal = "alacritty"
+local terminal = "ghostty"
 local file_manager = "nautilus"
 local menu = "wofi --show drun -n"
 local browser = "/usr/bin/zen-browser --password-store=gnome"

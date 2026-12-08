@@ -60,6 +60,7 @@ require_tool git
 sync_tree ".config/i3"
 sync_tree ".config/dunst"
 sync_tree ".config/polybar"
+sync_tree ".config/ghostty"
 sync_tmux_tree
 
 mkdir -p "$HOME/.config/i3/wallpapers"
