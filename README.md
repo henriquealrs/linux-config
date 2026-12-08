@@ -74,6 +74,16 @@ bash scripts/update_ubuntu.sh
 
 `update_ubuntu.sh` reapplies tracked i3, Dunst, Polybar, tmux, wallpaper, `lock_screen.sh`, and zsh config into `$HOME`, updates or clones oh-my-zsh, reinstalls tmux plugins, and refreshes tmux user units.
 
+## Memory Protection (shared)
+
+Both targets install the same safeguards against memory-exhaustion freezes via [`scripts/setup_memory_protection.sh`](/home/henriquesilva/linux-config/scripts/setup_memory_protection.sh), which every install and update script calls (it uses `sudo`):
+
+- `earlyoom` kills the worst offender (preferring rust-analyzer/rustc/linkers, never the desktop or tmux) before swap thrashing freezes the machine. Config: [`etc/default/earlyoom`](/home/henriquesilva/linux-config/etc/default/earlyoom)
+- zram compressed swap, used before disk swap. Config: [`etc/systemd/zram-generator.conf`](/home/henriquesilva/linux-config/etc/systemd/zram-generator.conf) and [`etc/sysctl.d/99-zram.conf`](/home/henriquesilva/linux-config/etc/sysctl.d/99-zram.conf)
+- Cargo parallel jobs capped at 8 in [`.cargo/config.toml`](/home/henriquesilva/linux-config/.cargo/config.toml), copied to `~/.cargo/config.toml`
+
+Packages: `earlyoom` + `zram-generator` (Arch), `earlyoom` + `systemd-zram-generator` (Ubuntu). Files under `etc/` are installed to the same paths under `/etc` on both distros.
+
 ## Shared Terminal Setup
 
 tmux and zsh are shared across both targets.

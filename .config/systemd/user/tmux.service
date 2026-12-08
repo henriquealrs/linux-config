@@ -3,10 +3,12 @@ Description=Persistent tmux session
 After=default.target
 
 [Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/bin/sh -lc '/usr/bin/tmux has-session -t dev 2>/dev/null || /usr/bin/tmux new-session -d -s dev'
-ExecStop=-/usr/bin/tmux kill-session -t dev
+Type=forking
+ExecStart=/usr/bin/tmux new-session -Ad -s dev
+ExecStop=-/usr/bin/env bash -lc 'if [[ -x "$HOME/.config/tmux/plugins/tmux-resurrect/scripts/save.sh" ]]; then "$HOME/.config/tmux/plugins/tmux-resurrect/scripts/save.sh"; fi'
+ExecStop=-/usr/bin/tmux kill-server
+Restart=always
+RestartSec=1
 
 [Install]
 WantedBy=default.target

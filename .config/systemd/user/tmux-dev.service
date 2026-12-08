@@ -6,7 +6,8 @@ After=default.target
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=%h/.local/bin/tmux-dev.sh
-ExecStop=-/usr/bin/tmux kill-session -t dev
+ExecStop=-/usr/bin/env bash -lc 'if [[ -x "$HOME/.config/tmux/plugins/tmux-resurrect/scripts/save.sh" ]]; then "$HOME/.config/tmux/plugins/tmux-resurrect/scripts/save.sh"; fi'
+ExecStop=-/usr/bin/tmux kill-server
 
 [Install]
 WantedBy=default.target

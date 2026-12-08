@@ -137,4 +137,6 @@ if command -v systemctl >/dev/null 2>&1; then
 fi
 refresh_hyprland_monitors
 
+"$ROOT_DIR/setup_memory_protection.sh"
+
 log "All tracked Arch/Hyprland configs applied."

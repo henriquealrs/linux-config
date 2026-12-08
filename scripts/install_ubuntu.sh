@@ -77,8 +77,8 @@ else
 fi
 
 if [[ -x "$HOME/.config/tmux/plugins/tpm/bin/install_plugins" ]]; then
-  TMUX_PLUGIN_MANAGER_PATH="$HOME/.config/tmux/plugins" \
-    "$HOME/.config/tmux/plugins/tpm/bin/install_plugins" "$HOME/.config/tmux/tmux.conf"
+  tmux start-server \; set-environment -g TMUX_PLUGIN_MANAGER_PATH "$HOME/.config/tmux/plugins/" >/dev/null
+  "$HOME/.config/tmux/plugins/tpm/bin/install_plugins"
 fi
 
 
@@ -97,7 +97,11 @@ systemctl --user daemon-reload
 systemctl --user enable --now auto-display.timer
 systemctl --user enable --now random-wallpaper.timer
 if [[ -x "$HOME/.local/bin/tmux-dev.sh" ]]; then
+  systemctl --user disable --now tmux.service >/dev/null 2>&1 || true
   systemctl --user enable --now tmux-dev.service
 else
+  systemctl --user disable --now tmux-dev.service >/dev/null 2>&1 || true
   systemctl --user enable --now tmux.service
 fi
+
+"$ROOT_DIR/setup_memory_protection.sh"

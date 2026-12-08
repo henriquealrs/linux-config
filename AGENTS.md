@@ -10,6 +10,7 @@ Primary config areas:
 
 - [`.config/hypr`](/home/henriquesilva/linux-config/.config/hypr), [`.config/waybar`](/home/henriquesilva/linux-config/.config/waybar), [`.config/wofi`](/home/henriquesilva/linux-config/.config/wofi), and [`.config/swaync`](/home/henriquesilva/linux-config/.config/swaync) are Arch/Hyprland-specific
 - [`.config/i3`](/home/henriquesilva/linux-config/.config/i3), [`.config/polybar`](/home/henriquesilva/linux-config/.config/polybar), and [`.config/dunst`](/home/henriquesilva/linux-config/.config/dunst) are Ubuntu/i3-specific
+- [`etc/`](/home/henriquesilva/linux-config/etc), [`.cargo/config.toml`](/home/henriquesilva/linux-config/.cargo/config.toml), and [`scripts/setup_memory_protection.sh`](/home/henriquesilva/linux-config/scripts/setup_memory_protection.sh) are shared memory-protection settings (earlyoom, zram, cargo jobs); all four install/update scripts call the helper, so keep it distro-agnostic
 - [`.config/tmux`](/home/henriquesilva/linux-config/.config/tmux), [`.config/systemd/user`](/home/henriquesilva/linux-config/.config/systemd/user), [`.zshrc`](/home/henriquesilva/linux-config/.zshrc), [`wallpapers/`](/home/henriquesilva/linux-config/wallpapers), and [`.local/share/applications/`](/home/henriquesilva/linux-config/.local/share/applications) are shared or cross-cutting
 
 When changing behavior, keep the platform split explicit. Do not assume Hyprland-only anymore.

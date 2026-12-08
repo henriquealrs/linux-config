@@ -97,3 +97,4 @@ $dir/swayncinstall.sh
 $dir/waybarinstall.sh
 $dir/wofiinstall.sh
 bash "$dir/setup_arch_dark_mode.sh"
+"$dir/setup_memory_protection.sh"

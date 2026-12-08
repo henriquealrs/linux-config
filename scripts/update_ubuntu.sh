@@ -77,4 +77,6 @@ install -Dm644 "$ROOT_DIR/../.zshenv" "$HOME/.zshenv"
 setup_oh_my_zsh
 setup_tmux
 
+"$ROOT_DIR/setup_memory_protection.sh"
+
 log "Ubuntu i3 configs applied."
