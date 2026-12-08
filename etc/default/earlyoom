@@ -1,0 +1,6 @@
+# Installed to /etc/default/earlyoom by scripts/setup_memory_protection.sh (Arch + Ubuntu).
+# Acts when available RAM <= 5% AND free swap <= 10% (SIGTERM, then SIGKILL).
+# Prefer killing Rust tooling; never kill the desktop/session (Xorg/i3 stack on
+# Ubuntu, Hyprland stack on Arch) or the tmux server, which would take every pane with it.
+# No spaces/quotes inside the regexes: systemd splits $EARLYOOM_ARGS on whitespace.
+EARLYOOM_ARGS="-m 5 -s 10 -r 3600 --prefer ^(rust-analyzer|rustc|cargo|ld|ld.lld|cc1|cc1plus)$ --avoid ^(Xorg|i3|gdm-x-session|gnome-shell|Hyprland|waybar|swaync|polybar|dunst|systemd|sshd|tmux.*|alacritty|ghostty|pipewire|wireplumber|dbus-daemon)$"
